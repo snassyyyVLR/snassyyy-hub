@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#d9b9a5" opacity="0.5"/>
+    </pattern>
+    <radialGradient id="glow1" cx="12%" cy="8%" r="55%">
+      <stop offset="0%" stop-color="#fff0f6"/>
+      <stop offset="100%" stop-color="#fff0f6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="90%" cy="100%" r="60%">
+      <stop offset="0%" stop-color="#ffe3d1"/>
+      <stop offset="100%" stop-color="#ffe3d1" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#fff7f1"/>
+  <rect width="1200" height="630" fill="url(#glow1)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+
+  <!-- post-it notes -->
+  <g transform="rotate(-6 1010 200)">
+    <rect x="910" y="110" width="220" height="200" rx="4" fill="#ffdcc0" opacity="0.95"/>
+    <rect x="975" y="100" width="78" height="22" rx="2" fill="#ffc0d8" opacity="0.8"/>
+    <text x="1020" y="215" font-family="Georgia, serif" font-size="22" fill="#7b5a4e" text-anchor="middle">game dev</text>
+    <text x="1020" y="245" font-family="Georgia, serif" font-size="22" fill="#7b5a4e" text-anchor="middle">soft &amp; cozy</text>
+  </g>
+  <g transform="rotate(7 980 470)">
+    <rect x="880" y="380" width="210" height="180" rx="4" fill="#e4daff" opacity="0.95"/>
+    <rect x="940" y="370" width="78" height="22" rx="2" fill="#ffe2b0" opacity="0.85"/>
+    <text x="985" y="475" font-family="Georgia, serif" font-size="22" fill="#5a4a6e" text-anchor="middle">website dev</text>
+  </g>
+
+  <!-- cat -->
+  <g transform="translate(690 150) scale(3.2)">
+    <path d="M232 238c34 6 52-16 48-40-4-22-28-26-34-8-4 12 6 22 18 18" fill="none" stroke="#46302a" stroke-width="7" stroke-linecap="round"/>
+    <path d="M160 118c-40 0-66 30-68 72-1 26 2 44 8 54 8 13 34 20 60 20s52-7 60-20c6-10 9-28 8-54-2-42-28-72-68-72Z" fill="#ffd6e6" stroke="#46302a" stroke-width="7" stroke-linejoin="round"/>
+    <ellipse cx="160" cy="208" rx="36" ry="44" fill="#fff0f6"/>
+    <path d="M112 256c-10 2-18 8-18 14 0 5 6 7 14 7h22c8 0 12-4 10-9-3-7-14-13-28-12Z" fill="#fff0f6" stroke="#46302a" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M208 256c10 2 18 8 18 14 0 5-6 7-14 7h-22c-8 0-12-4-10-9 3-7 14-13 28-12Z" fill="#fff0f6" stroke="#46302a" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M112 76 108 34c-1-6 4-8 8-4l28 28" fill="#ffd6e6" stroke="#46302a" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M208 76l4-42c1-6-4-8-8-4l-28 28" fill="#ffd6e6" stroke="#46302a" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M116 68l-2-24 18 18Z" fill="#ffb9d3"/>
+    <path d="M204 68l2-24-18 18Z" fill="#ffb9d3"/>
+    <path d="M160 46c-33 0-56 24-56 58 0 36 24 58 56 58s56-22 56-58c0-34-23-58-56-58Z" fill="#ffd6e6" stroke="#46302a" stroke-width="7"/>
+    <ellipse cx="118" cy="110" rx="12" ry="8" fill="#ff97be" opacity="0.55"/>
+    <ellipse cx="202" cy="110" rx="12" ry="8" fill="#ff97be" opacity="0.55"/>
+    <path d="M128 96c3-5 12-5 15 0" fill="none" stroke="#46302a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M177 96c3-5 12-5 15 0" fill="none" stroke="#46302a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M154 112h12l-6 7-6-7Z" fill="#ef6da4"/>
+    <path d="M160 119v5c0 5-6 8-11 5M160 124c0 4 6 7 11 4" fill="none" stroke="#46302a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M138 126c-8 1-16 4-21 8M183 126c8 1 16 4 21 8M140 137c-7 3-13 8-16 13M181 137c7 3 13 8 16 13" fill="none" stroke="#46302a" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+    <path d="M120 160c12 10 26 15 40 15s29-5 41-15" fill="none" stroke="#ef6da4" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="160" cy="180" r="10" fill="#ffefc2" stroke="#46302a" stroke-width="6"/>
+  </g>
+
+  <!-- text -->
+  <text x="80" y="215" font-family="Georgia, 'Times New Roman', serif" font-size="34" fill="#a8785f" font-style="italic">hello, I'm</text>
+  <text x="80" y="330" font-family="'Trebuchet MS', Georgia, sans-serif" font-weight="700" font-size="112" fill="#46302a">Snassyyy</text>
+  <text x="82" y="415" font-family="'Trebuchet MS', Georgia, sans-serif" font-weight="600" font-size="42" fill="#7b5a4e">game dev · software dev · website dev</text>
+
+  <!-- tags -->
+  <g font-family="'Trebuchet MS', Georgia, sans-serif" font-weight="700" font-size="28">
+    <rect x="80" y="485" width="170" height="54" rx="27" fill="#ffd6e6" stroke="#ffb9d3" stroke-width="3"/>
+    <text x="165" y="521" fill="#9b2f63" text-anchor="middle">cozy</text>
+    <rect x="270" y="485" width="150" height="54" rx="27" fill="#ffefc2" stroke="#f0d68f" stroke-width="3"/>
+    <text x="345" y="521" fill="#46302a" text-anchor="middle">cats</text>
+    <rect x="440" y="485" width="180" height="54" rx="27" fill="#e4daff" stroke="#c9b6ff" stroke-width="3"/>
+    <text x="530" y="521" fill="#46302a" text-anchor="middle">pastel pink</text>
+  </g>
+
+  <!-- footer strip -->
+  <text x="1120" y="565" font-family="'Trebuchet MS', Georgia, sans-serif" font-size="26" fill="#a17a6a" text-anchor="end">snassyyy-hub.vercel.app</text>
+</svg>

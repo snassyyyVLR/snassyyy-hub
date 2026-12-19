@@ -1,0 +1,339 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PostIt from '../components/PostIt.astro';
+import Cat from '../components/Cat.astro';
+import Icon from '../components/Icon.astro';
+import { projects, socials, communities, filters, site } from '../data/site';
+
+const publicCount = projects.filter((p) => p.visibility === 'public').length;
+const privateCount = projects.length - publicCount;
+---
+
+<Base>
+  <Header />
+
+  <main id="main">
+    <!-- ===================================================== hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div>
+          <span class="eyebrow">✎ hi, hello, welcome</span>
+          <h1 id="hero-title">
+            I'm <span class="accent">{site.name}</span>.<br />
+            I make games,<br />
+            tools &amp; websites.
+          </h1>
+          <p class="hero__lede">
+            Game dev, software dev, and website dev — the cozy kind. Expect pastel pinks,
+            warm whites, light browns and a cat supervising the keyboard.
+          </p>
+          <ul class="hero__roles" aria-label="What I do">
+            <li>🎮 Game dev</li>
+            <li>🛠️ Software dev</li>
+            <li>🌐 Website dev</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#projects">
+              Peek at my post-its
+              <Icon name="arrow" size={18} />
+            </a>
+            <a class="btn btn--ghost" href="#socials">Say hi on socials</a>
+          </div>
+        </div>
+
+        <div class="hero__art" aria-hidden="false">
+          <span class="floaty floaty--1">game dev ♡</span>
+          <span class="floaty floaty--2">website dev</span>
+          <span class="floaty floaty--3">soft &amp; cozy</span>
+          <button
+            type="button"
+            class="wiggle-cat"
+            id="hero-cat"
+            aria-label="Pet the cat"
+            title="Pet me!"
+          >
+            <Cat variant="hero" class="hero__cat" />
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ===================================================== projects -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="section__eyebrow">the post-it wall</span>
+          <h2 id="projects-title">Things I'm building</h2>
+          <p>
+            Five projects, five post-its. {publicCount} are open to everyone, {privateCount} are
+            invite-only — everything here is real, nothing is a mockup.
+          </p>
+        </div>
+
+        <div class="wall-tools">
+          <div class="filters" role="group" aria-label="Filter projects">
+            {filters.map((f) => (
+              <button type="button" class="filter" data-filter={f.id} aria-pressed={f.id === 'all'}>
+                {f.label}
+              </button>
+            ))}
+          </div>
+          <span class="wall-count" id="wall-count" aria-live="polite">
+            showing all {projects.length} post-its
+          </span>
+        </div>
+
+        <ul class="wall" id="wall">
+          {projects.map((project) => (
+            <PostIt project={project} />
+          ))}
+        </ul>
+
+        <p class="wall-empty" id="wall-empty" hidden>
+          no post-its in this pile yet — try another filter! 🐾
+        </p>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ===================================================== about -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="section__eyebrow">about the human</span>
+          <h2 id="about-title">A tiny bit about me</h2>
+        </div>
+
+        <div class="about__card">
+          <div>
+            <p>
+              Hi! I'm <strong>{site.name}</strong> — a French developer who likes making things
+              that feel nice to use. By day I ship websites and software, by night I'm in Unity or
+              on VALORANT. Somewhere in between there is always a cat nearby.
+            </p>
+            <p>
+              I like small, complete projects: a widget that does exactly one thing well, a
+              coaching site that actually ships, a game in private beta with a real launcher. If
+              you want the same energy pointed at your idea, come say hi.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="#socials">
+                Find me online
+                <Icon name="arrow" size={18} />
+              </a>
+              <a class="btn btn--ghost" href="https://github.com/snassyyyVLR" rel="noopener noreferrer" target="_blank">
+                <Icon name="github" size={18} />
+                GitHub
+              </a>
+            </div>
+          </div>
+
+          <div aria-hidden="true">
+            <ul class="about__list">
+              <li>
+                <Cat variant="loaf" title="" />
+                <div>
+                  <strong>Cozy by default</strong>
+                  <span>Warm pinks, paper notes and soft corners.</span>
+                </div>
+              </li>
+              <li>
+                <Cat variant="paw" title="" />
+                <div>
+                  <strong>Small &amp; complete</strong>
+                  <span>One tool, one job, shipped properly.</span>
+                </div>
+              </li>
+              <li>
+                <Cat variant="wink" title="" />
+                <div>
+                  <strong>Plays well with others</strong>
+                  <span>Open to collabs, websites and fun ideas.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ===================================================== socials -->
+    <section class="section" id="socials" aria-labelledby="socials-title">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="section__eyebrow">come say hi</span>
+          <h2 id="socials-title">Where to find me</h2>
+          <p>Four corners of the internet. Pick your favourite shape of cat.</p>
+        </div>
+
+        <ul class="socials">
+          {socials.map((s) => (
+            <li>
+              <a class="social-card" href={s.href} target="_blank" rel="noopener noreferrer">
+                <span class="social-card__icon" style={`color:${s.tint}`}>
+                  <Icon name={s.icon} size={24} />
+                </span>
+                <span class="social-card__text">
+                  <strong>{s.label}</strong>
+                  <span>{s.handle}</span>
+                  <em>{s.note}</em>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <ul class="pills">
+          {communities.map((c) => (
+            <li>
+              <a class="pill" href={c.href} target="_blank" rel="noopener noreferrer">
+                <Icon name="discord" size={15} />
+                {c.label} — {c.note}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a class="pill" href="https://github.com/snassyyyVLR" target="_blank" rel="noopener noreferrer">
+              <Icon name="github" size={15} />
+              GitHub — snassyyyVLR
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ===================================================== support -->
+    <section class="section" id="support" aria-labelledby="support-title">
+      <div class="wrap">
+        <div class="support">
+          <div>
+            <span class="section__eyebrow">for the cat food fund</span>
+            <h2 id="support-title">Like what I do? ☕</h2>
+            <p>
+              Every coffee turns into a little more time for new tools, devlogs and cozy ideas.
+              You can also just say hi on Discord or X — that counts too.
+            </p>
+            <div class="btn-row">
+              <a
+                class="btn btn--primary"
+                href="https://ko-fi.com/snassyyy"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name="heart" size={18} />
+                Support me on Ko-fi
+              </a>
+              <a class="btn btn--ghost" href="#projects">
+                Or leave a paw print
+                <Icon name="paw" size={18} />
+              </a>
+            </div>
+          </div>
+          <div aria-hidden="true">
+            <Cat variant="cup" class="support__cat" title="" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <!-- animated heart target shared by all reactable cats -->
+  <script is:inline>
+    // (1) post-it wall filter — tiny, no dependencies.
+    (function () {
+      const wall = document.getElementById('wall');
+      if (!wall) return;
+      const items = Array.from(wall.querySelectorAll('.postit-item'));
+      const buttons = Array.from(document.querySelectorAll('.filter'));
+      const count = document.getElementById('wall-count');
+      const empty = document.getElementById('wall-empty');
+
+      function apply(filter) {
+        let shown = 0;
+        items.forEach(function (item) {
+          const match = filter === 'all' || item.dataset.visibility === filter;
+          item.hidden = !match;
+          if (match) shown += 1;
+        });
+        if (count) {
+          count.textContent =
+            filter === 'all'
+              ? 'showing all ' + shown + ' post-its'
+              : 'showing ' + shown + ' ' + filter + (shown === 1 ? ' post-it' : ' post-its');
+        }
+        if (empty) empty.hidden = shown !== 0;
+        buttons.forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.dataset.filter === filter));
+        });
+      }
+
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          apply(b.dataset.filter || 'all');
+        });
+      });
+    })();
+
+    // (2) reactable cats: wiggle + a tiny heart. No sound, respects reduced motion.
+    (function () {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function popHeart(host, evt) {
+        const rect = host.getBoundingClientRect();
+        const heart = document.createElement('span');
+        heart.className = 'heart-pop';
+        heart.textContent = '♡';
+        heart.setAttribute('aria-hidden', 'true');
+        const x = evt && typeof evt.clientX === 'number' ? evt.clientX : rect.left + rect.width / 2;
+        const y = evt && typeof evt.clientY === 'number' ? evt.clientY : rect.top + rect.height / 3;
+        heart.style.left = x + 'px';
+        heart.style.top = y + 'px';
+        heart.style.position = 'fixed';
+        document.body.appendChild(heart);
+        setTimeout(function () {
+          heart.remove();
+        }, 950);
+      }
+
+      function react(el) {
+        if (!reduce.matches) {
+          el.classList.remove('is-wiggling');
+          // force reflow so repeated clicks restart the animation
+          void el.offsetWidth;
+          el.classList.add('is-wiggling');
+          setTimeout(function () {
+            el.classList.remove('is-wiggling');
+          }, 600);
+        }
+      }
+
+      document.querySelectorAll('.wiggle-cat').forEach(function (el) {
+        el.addEventListener('click', function (evt) {
+          react(el);
+          popHeart(el, evt);
+        });
+      });
+    })();
+  </script>
+
+  <!-- Ko-fi overlay widget — embedded byte-for-byte as supplied by Snassyyy -->
+  <Fragment set:html={`<script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
+<script>
+  kofiWidgetOverlay.draw('snassyyy', {
+    'type': 'floating-chat',
+    'floating-chat.donateButton.text': 'Support me',
+    'floating-chat.donateButton.background-color': '#ff38b8',
+    'floating-chat.donateButton.text-color': '#fff'
+  });
+</script>`} />
+</Base>

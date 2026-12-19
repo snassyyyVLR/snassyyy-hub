@@ -1,0 +1,19 @@
+---
+import Cat from './Cat.astro';
+import { site } from '../data/site';
+---
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/" aria-label={`${site.name} — home`}>
+      <Cat variant="logo" class="brand__cat" title="" />
+      <span>{site.name}</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#projects">Post-its</a>
+      <a href="#about">About</a>
+      <a href="#socials">Socials</a>
+      <a href="#support">Support</a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,64 @@
+---
+import Cat from './Cat.astro';
+import Icon from './Icon.astro';
+import type { Project } from '../data/site';
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const { id, title, blurb, visibility, stack, status, links, tone, tilt, doodle } = project;
+const doodleVariant = doodle.replace('cat-', '') as 'loaf' | 'paw' | 'cup' | 'yarn' | 'wink';
+
+function pinIcon(href: string) {
+  if (href.startsWith('https://discord.gg')) return 'discord';
+  if (href.includes('/releases/download/')) return 'download';
+  if (href.startsWith('https://github.com/')) return 'github';
+  return 'arrow';
+}
+---
+
+<li class="postit-item" data-visibility={visibility} data-project={id}>
+  <article class={`postit tone-${tone}`} style={`--tilt:${tilt}deg`} aria-labelledby={`project-${id}`}>
+    <span class="postit__tape-label" data-v={visibility}>
+      {visibility === 'public' ? 'Public' : 'Private'}
+    </span>
+
+    <button
+      type="button"
+      class="postit__doodle wiggle-cat"
+      aria-label={`Pet the ${title} cat`}
+      title="Pet me!"
+    >
+      <Cat variant={doodleVariant} title="" />
+    </button>
+
+    <p class="postit__kicker">{visibility === 'public' ? 'open for everyone' : 'personal / invite-only'}</p>
+
+    <h3 id={`project-${id}`}>{title}</h3>
+    <p class="postit__blurb">{blurb}</p>
+
+    <div class="postit__meta">
+      <span>{stack}</span>
+      <span>{status}</span>
+    </div>
+
+    <div class="postit__links">
+      {links.map((link) => (
+        <a
+          class={`pin ${link.primary ? 'pin--primary' : ''}`}
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {link.primary && link.href.includes('/releases/download/') ? (
+            <Icon name="download" size={15} />
+          ) : (
+            <Icon name={pinIcon(link.href)} size={15} />
+          )}
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </article>
+</li>

@@ -1,0 +1,152 @@
+---
+// Small inline SVG icon set. `currentColor` keeps them themable from CSS.
+
+interface Props {
+  name:
+    | 'x'
+    | 'youtube'
+    | 'twitch'
+    | 'instagram'
+    | 'discord'
+    | 'github'
+    | 'download'
+    | 'external'
+    | 'arrow'
+    | 'heart'
+    | 'cup'
+    | 'paw';
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 24, class: className = '' } = Astro.props;
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  {name === 'x' && (
+    <path
+      fill="currentColor"
+      d="M17.53 3h3.02l-6.6 7.54L21.75 21h-6.1l-4.77-6.24L5.36 21H2.34l7.06-8.07L1.75 3h6.25l4.31 5.7L17.53 3Zm-1.06 16.2h1.67L7.6 4.7H5.8l10.67 14.5Z"
+    />
+  )}
+  {name === 'youtube' && (
+    <>
+      <path
+        fill="currentColor"
+        d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.92C18.02 4.8 12 4.8 12 4.8s-6.02 0-7.7.48A2.7 2.7 0 0 0 2.4 7.2 28.2 28.2 0 0 0 2 12a28.2 28.2 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.92c1.68.48 7.7.48 7.7.48s6.02 0 7.7-.48a2.7 2.7 0 0 0 1.9-1.92A28.2 28.2 0 0 0 22 12a28.2 28.2 0 0 0-.4-4.8ZM10 15.2V8.8l5.5 3.2-5.5 3.2Z"
+      />
+    </>
+  )}
+  {name === 'twitch' && (
+    <path
+      fill="currentColor"
+      d="M4.3 3 3 6.4v11.2h3.6V20h2l2.4-2.4h2.9L19 12.6V3H4.3Zm13.3 8.8-2.4 2.4h-3.7l-2.1 2.1V14.2H6.6V4.4h11v7.4ZM15.7 7.2h-1.4v4.2h1.4V7.2Zm-3.8 0h-1.4v4.2h1.4V7.2Z"
+    />
+  )}
+  {name === 'instagram' && (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.9" />
+      <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.9" />
+      <circle cx="17.2" cy="6.8" r="1.25" fill="currentColor" />
+    </>
+  )}
+  {name === 'discord' && (
+    <path
+      fill="currentColor"
+      d="M19.3 5.4A16.4 16.4 0 0 0 15.2 4l-.3.6a13 13 0 0 1 3.6 1.8 15.6 15.6 0 0 0-13 0A13 13 0 0 1 9.1 4.6L8.8 4a16.4 16.4 0 0 0-4.1 1.4C2.1 9.4 1.4 13.3 1.7 17.1a16.6 16.6 0 0 0 5 2.5l.9-1.4a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.7 11.7 0 0 0 9.4 0l.4.3a10.8 10.8 0 0 1-1.7.8l.9 1.4a16.6 16.6 0 0 0 5-2.5c.4-4.4-.7-8.2-3-11.7ZM8.6 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.8 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"
+    />
+  )}
+  {name === 'github' && (
+    <path
+      fill="currentColor"
+      d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"
+    />
+  )}
+  {name === 'download' && (
+    <>
+      <path
+        d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
+    </>
+  )}
+  {name === 'external' && (
+    <>
+      <path
+        d="M14 4h6v6M20 4l-9 9"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
+    </>
+  )}
+  {name === 'arrow' && (
+    <path
+      d="M4 12h15m0 0-5.5-5.5M19 12l-5.5 5.5"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  )}
+  {name === 'heart' && (
+    <path
+      fill="currentColor"
+      d="M12 20.4s-7.4-4.6-7.4-9.6A4 4 0 0 1 12 8.1a4 4 0 0 1 7.4 2.7c0 5-7.4 9.6-7.4 9.6Z"
+    />
+  )}
+  {name === 'cup' && (
+    <>
+      <path
+        d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9Z"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M16 10.5h1.8a2.7 2.7 0 0 1 0 5.4H16"
+        stroke="currentColor"
+        stroke-width="2"
+      />
+      <path
+        d="M8 3.5c-.8 1 .8 1.6 0 2.8M11.5 3.5c-.8 1 .8 1.6 0 2.8"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+      />
+    </>
+  )}
+  {name === 'paw' && (
+    <>
+      <ellipse cx="12" cy="15.5" rx="4.2" ry="3.6" fill="currentColor" />
+      <circle cx="6.3" cy="10.8" r="2" fill="currentColor" />
+      <circle cx="10" cy="7.6" r="2" fill="currentColor" />
+      <circle cx="14.6" cy="7.6" r="2" fill="currentColor" />
+      <circle cx="18" cy="10.8" r="2" fill="currentColor" />
+    </>
+  )}
+</svg>
