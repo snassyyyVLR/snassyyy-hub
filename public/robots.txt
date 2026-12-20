@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://snassyyy-hub.vercel.app/sitemap-index.xml
+Sitemap: https://snassyyy.eu/sitemap-index.xml

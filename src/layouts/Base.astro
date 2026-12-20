@@ -1,7 +1,5 @@
 ---
-import '@fontsource-variable/fredoka/index.css';
-import '@fontsource-variable/nunito/index.css';
-import '@fontsource-variable/caveat/index.css';
+import '@fontsource-variable/inter/index.css';
 import '../styles/global.css';
 import { site } from '../data/site';
 
@@ -22,9 +20,9 @@ const ogImage = new URL('/og-image.png', site.url).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#fff7f1" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#2a201d" media="(prefers-color-scheme: dark)" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0b0e" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="dark light" />
     <meta name="author" content={site.author} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" href="/favicon.ico" sizes="32x32" />

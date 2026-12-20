@@ -1,74 +1,73 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
   <defs>
-    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.4" fill="#d9b9a5" opacity="0.5"/>
-    </pattern>
-    <radialGradient id="glow1" cx="12%" cy="8%" r="55%">
-      <stop offset="0%" stop-color="#fff0f6"/>
-      <stop offset="100%" stop-color="#fff0f6" stop-opacity="0"/>
+    <radialGradient id="glow" cx="80%" cy="8%" r="62%">
+      <stop offset="0%" stop-color="#ff7a9c" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#ff7a9c" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glow2" cx="90%" cy="100%" r="60%">
-      <stop offset="0%" stop-color="#ffe3d1"/>
-      <stop offset="100%" stop-color="#ffe3d1" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="tape" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.36"/>
+    </linearGradient>
   </defs>
 
-  <rect width="1200" height="630" fill="#fff7f1"/>
-  <rect width="1200" height="630" fill="url(#glow1)"/>
-  <rect width="1200" height="630" fill="url(#glow2)"/>
-  <rect width="1200" height="630" fill="url(#dots)"/>
+  <rect width="1200" height="630" fill="#0b0b0e"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <!-- terminal card with cat peeking -->
+  <g transform="translate(690 112)">
+    <rect x="0" y="0" width="450" height="200" rx="16" fill="#15151a" stroke="#2c2c36" stroke-width="2"/>
+    <path d="M16 0h418a16 16 0 0 1 16 16v28H0V16A16 16 0 0 1 16 0Z" fill="#1c1c23"/>
+    <circle cx="30" cy="30" r="6" fill="#ff7a9c"/>
+    <circle cx="52" cy="30" r="6" fill="#3a3a46"/>
+    <circle cx="74" cy="30" r="6" fill="#3a3a46"/>
+    <g font-family="Consolas, 'Cascadia Mono', monospace" font-size="20">
+      <text x="32" y="94" fill="#a9a9b7"><tspan fill="#ff7a9c">$</tspan> whoami</text>
+      <text x="54" y="124" fill="#f3f3f6">snassyyy</text>
+      <text x="32" y="158" fill="#a9a9b7"><tspan fill="#ff7a9c">$</tspan> stack</text>
+      <text x="54" y="188" fill="#f3f3f6">Java · TypeScript · C# · Unity</text>
+    </g>
+    <g transform="translate(300 -62) scale(1.25)">
+      <path d="M30 40 24 10c-.6-3.2 2.6-4.8 5.2-2.6L46 24" fill="#0b0b0e" stroke="#ff7a9c" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M90 40l6-30c.6-3.2-2.6-4.8-5.2-2.6L74 24" fill="#0b0b0e" stroke="#ff7a9c" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M60 22c-20 0-34 12-34 30 0 12 7 20 16 24h36c9-4 16-12 16-24 0-18-14-30-34-30Z" fill="#0b0b0e" stroke="#ff7a9c" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M44 46c3-4 9-4 12 0M64 46c3-4 9-4 12 0" fill="none" stroke="#ff7a9c" stroke-width="4" stroke-linecap="round"/>
+      <path d="M57 54h6l-3 4-3-4Z" fill="#ff7a9c"/>
+      <path d="M40 70c-7 0-13 4-13 9 0 4 5 6 13 6s13-2 13-6c0-5-6-9-13-9Z" fill="#0b0b0e" stroke="#ff7a9c" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M80 70c-7 0-13 4-13 9 0 4 5 6 13 6s13-2 13-6c0-5-6-9-13-9Z" fill="#0b0b0e" stroke="#ff7a9c" stroke-width="4.5" stroke-linejoin="round"/>
+    </g>
+  </g>
 
   <!-- post-it notes -->
-  <g transform="rotate(-6 1010 200)">
-    <rect x="910" y="110" width="220" height="200" rx="4" fill="#ffdcc0" opacity="0.95"/>
-    <rect x="975" y="100" width="78" height="22" rx="2" fill="#ffc0d8" opacity="0.8"/>
-    <text x="1020" y="215" font-family="Georgia, serif" font-size="22" fill="#7b5a4e" text-anchor="middle">game dev</text>
-    <text x="1020" y="245" font-family="Georgia, serif" font-size="22" fill="#7b5a4e" text-anchor="middle">soft &amp; cozy</text>
+  <g transform="rotate(5 996 420)">
+    <rect x="896" y="336" width="200" height="170" rx="4" fill="#dcd2ff"/>
+    <rect x="958" y="327" width="76" height="22" rx="2" fill="url(#tape)"/>
+    <text x="916" y="382" font-family="Consolas, 'Cascadia Mono', monospace" font-size="13" letter-spacing="1.4" fill="#5b4d8f">UNITY GAME</text>
+    <text x="916" y="412" font-family="'Segoe UI', system-ui, sans-serif" font-weight="700" font-size="22" fill="#261c4a">VortexStrike</text>
+    <text x="916" y="440" font-family="'Segoe UI', system-ui, sans-serif" font-size="15" fill="#3b2f68">Arena shooter in</text>
+    <text x="916" y="461" font-family="'Segoe UI', system-ui, sans-serif" font-size="15" fill="#3b2f68">private beta.</text>
   </g>
-  <g transform="rotate(7 980 470)">
-    <rect x="880" y="380" width="210" height="180" rx="4" fill="#e4daff" opacity="0.95"/>
-    <rect x="940" y="370" width="78" height="22" rx="2" fill="#ffe2b0" opacity="0.85"/>
-    <text x="985" y="475" font-family="Georgia, serif" font-size="22" fill="#5a4a6e" text-anchor="middle">website dev</text>
-  </g>
-
-  <!-- cat -->
-  <g transform="translate(690 150) scale(3.2)">
-    <path d="M232 238c34 6 52-16 48-40-4-22-28-26-34-8-4 12 6 22 18 18" fill="none" stroke="#46302a" stroke-width="7" stroke-linecap="round"/>
-    <path d="M160 118c-40 0-66 30-68 72-1 26 2 44 8 54 8 13 34 20 60 20s52-7 60-20c6-10 9-28 8-54-2-42-28-72-68-72Z" fill="#ffd6e6" stroke="#46302a" stroke-width="7" stroke-linejoin="round"/>
-    <ellipse cx="160" cy="208" rx="36" ry="44" fill="#fff0f6"/>
-    <path d="M112 256c-10 2-18 8-18 14 0 5 6 7 14 7h22c8 0 12-4 10-9-3-7-14-13-28-12Z" fill="#fff0f6" stroke="#46302a" stroke-width="6" stroke-linejoin="round"/>
-    <path d="M208 256c10 2 18 8 18 14 0 5-6 7-14 7h-22c-8 0-12-4-10-9 3-7 14-13 28-12Z" fill="#fff0f6" stroke="#46302a" stroke-width="6" stroke-linejoin="round"/>
-    <path d="M112 76 108 34c-1-6 4-8 8-4l28 28" fill="#ffd6e6" stroke="#46302a" stroke-width="7" stroke-linejoin="round"/>
-    <path d="M208 76l4-42c1-6-4-8-8-4l-28 28" fill="#ffd6e6" stroke="#46302a" stroke-width="7" stroke-linejoin="round"/>
-    <path d="M116 68l-2-24 18 18Z" fill="#ffb9d3"/>
-    <path d="M204 68l2-24-18 18Z" fill="#ffb9d3"/>
-    <path d="M160 46c-33 0-56 24-56 58 0 36 24 58 56 58s56-22 56-58c0-34-23-58-56-58Z" fill="#ffd6e6" stroke="#46302a" stroke-width="7"/>
-    <ellipse cx="118" cy="110" rx="12" ry="8" fill="#ff97be" opacity="0.55"/>
-    <ellipse cx="202" cy="110" rx="12" ry="8" fill="#ff97be" opacity="0.55"/>
-    <path d="M128 96c3-5 12-5 15 0" fill="none" stroke="#46302a" stroke-width="6" stroke-linecap="round"/>
-    <path d="M177 96c3-5 12-5 15 0" fill="none" stroke="#46302a" stroke-width="6" stroke-linecap="round"/>
-    <path d="M154 112h12l-6 7-6-7Z" fill="#ef6da4"/>
-    <path d="M160 119v5c0 5-6 8-11 5M160 124c0 4 6 7 11 4" fill="none" stroke="#46302a" stroke-width="5" stroke-linecap="round"/>
-    <path d="M138 126c-8 1-16 4-21 8M183 126c8 1 16 4 21 8M140 137c-7 3-13 8-16 13M181 137c7 3 13 8 16 13" fill="none" stroke="#46302a" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
-    <path d="M120 160c12 10 26 15 40 15s29-5 41-15" fill="none" stroke="#ef6da4" stroke-width="7" stroke-linecap="round"/>
-    <circle cx="160" cy="180" r="10" fill="#ffefc2" stroke="#46302a" stroke-width="6"/>
+  <g transform="rotate(-4 780 470)">
+    <rect x="678" y="388" width="200" height="170" rx="4" fill="#ffd8bd"/>
+    <rect x="740" y="379" width="76" height="22" rx="2" fill="url(#tape)"/>
+    <text x="698" y="434" font-family="Consolas, 'Cascadia Mono', monospace" font-size="13" letter-spacing="1.4" fill="#8a5a3a">ANDROID WIDGET</text>
+    <text x="698" y="464" font-family="'Segoe UI', system-ui, sans-serif" font-weight="700" font-size="22" fill="#3b2314">Divia Widget</text>
+    <text x="698" y="492" font-family="'Segoe UI', system-ui, sans-serif" font-size="15" fill="#5c3a24">Bus and tram times</text>
+    <text x="698" y="513" font-family="'Segoe UI', system-ui, sans-serif" font-size="15" fill="#5c3a24">for Dijon.</text>
   </g>
 
   <!-- text -->
-  <text x="80" y="215" font-family="Georgia, 'Times New Roman', serif" font-size="34" fill="#a8785f" font-style="italic">hello, I'm</text>
-  <text x="80" y="330" font-family="'Trebuchet MS', Georgia, sans-serif" font-weight="700" font-size="112" fill="#46302a">Snassyyy</text>
-  <text x="82" y="415" font-family="'Trebuchet MS', Georgia, sans-serif" font-weight="600" font-size="42" fill="#7b5a4e">game dev · software dev · website dev</text>
+  <text x="78" y="138" font-family="Consolas, 'Cascadia Mono', monospace" font-size="23" fill="#ff7a9c">// game dev · software dev · websites</text>
+  <text x="74" y="258" font-family="'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="88" letter-spacing="-2.5" fill="#f3f3f6">I'm <tspan fill="#ff7a9c">Snassyyy</tspan>.</text>
+  <text x="78" y="318" font-family="'Segoe UI', system-ui, sans-serif" font-size="30" fill="#a9a9b7">Games, small tools and websites.</text>
 
-  <!-- tags -->
-  <g font-family="'Trebuchet MS', Georgia, sans-serif" font-weight="700" font-size="28">
-    <rect x="80" y="485" width="170" height="54" rx="27" fill="#ffd6e6" stroke="#ffb9d3" stroke-width="3"/>
-    <text x="165" y="521" fill="#9b2f63" text-anchor="middle">cozy</text>
-    <rect x="270" y="485" width="150" height="54" rx="27" fill="#ffefc2" stroke="#f0d68f" stroke-width="3"/>
-    <text x="345" y="521" fill="#46302a" text-anchor="middle">cats</text>
-    <rect x="440" y="485" width="180" height="54" rx="27" fill="#e4daff" stroke="#c9b6ff" stroke-width="3"/>
-    <text x="530" y="521" fill="#46302a" text-anchor="middle">pastel pink</text>
+  <g font-family="Consolas, 'Cascadia Mono', monospace" font-size="20">
+    <rect x="78" y="392" width="140" height="48" rx="24" fill="#15151a" stroke="#2c2c36" stroke-width="2"/>
+    <text x="148" y="423" fill="#a9a9b7" text-anchor="middle">Game dev</text>
+    <rect x="232" y="392" width="176" height="48" rx="24" fill="#15151a" stroke="#2c2c36" stroke-width="2"/>
+    <text x="320" y="423" fill="#a9a9b7" text-anchor="middle">Software dev</text>
+    <rect x="422" y="392" width="168" height="48" rx="24" fill="#15151a" stroke="#2c2c36" stroke-width="2"/>
+    <text x="506" y="423" fill="#a9a9b7" text-anchor="middle">Website dev</text>
   </g>
 
-  <!-- footer strip -->
-  <text x="1120" y="565" font-family="'Trebuchet MS', Georgia, sans-serif" font-size="26" fill="#a17a6a" text-anchor="end">snassyyy-hub.vercel.app</text>
+  <text x="78" y="580" font-family="Consolas, 'Cascadia Mono', monospace" font-size="22" fill="#8a8a99">snassyyy.eu</text>
 </svg>

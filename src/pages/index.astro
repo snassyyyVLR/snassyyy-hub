@@ -5,10 +5,7 @@ import Footer from '../components/Footer.astro';
 import PostIt from '../components/PostIt.astro';
 import Cat from '../components/Cat.astro';
 import Icon from '../components/Icon.astro';
-import { projects, socials, communities, filters, site } from '../data/site';
-
-const publicCount = projects.filter((p) => p.visibility === 'public').length;
-const privateCount = projects.length - publicCount;
+import { projects, socials, communities, filters, site, github } from '../data/site';
 ---
 
 <Base>
@@ -18,43 +15,58 @@ const privateCount = projects.length - publicCount;
     <!-- ===================================================== hero -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero__grid">
-        <div>
-          <span class="eyebrow">✎ hi, hello, welcome</span>
+        <div class="hero__copy">
+          <span class="kicker">// hello</span>
           <h1 id="hero-title">
             I'm <span class="accent">{site.name}</span>.<br />
-            I make games,<br />
-            tools &amp; websites.
+            I make games, tools and websites.
           </h1>
           <p class="hero__lede">
-            Game dev, software dev, and website dev — the cozy kind. Expect pastel pinks,
-            warm whites, light browns and a cat supervising the keyboard.
+            Developer from France. I like small projects that actually ship: an Android widget, a
+            site my class uses, a coaching site and a Unity game in beta.
           </p>
           <ul class="hero__roles" aria-label="What I do">
-            <li>🎮 Game dev</li>
-            <li>🛠️ Software dev</li>
-            <li>🌐 Website dev</li>
+            <li>Game dev</li>
+            <li>Software dev</li>
+            <li>Website dev</li>
           </ul>
           <div class="btn-row">
             <a class="btn btn--primary" href="#projects">
-              Peek at my post-its
+              See projects
               <Icon name="arrow" size={18} />
             </a>
-            <a class="btn btn--ghost" href="#socials">Say hi on socials</a>
+            <a
+              class="btn btn--ghost"
+              href="https://github.com/snassyyyVLR"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="github" size={18} />
+              GitHub
+            </a>
           </div>
         </div>
 
-        <div class="hero__art" aria-hidden="false">
-          <span class="floaty floaty--1">game dev ♡</span>
-          <span class="floaty floaty--2">website dev</span>
-          <span class="floaty floaty--3">soft &amp; cozy</span>
+        <div class="hero__art">
+          <div class="term" aria-hidden="true">
+            <div class="term__bar"><i></i><i></i><i></i></div>
+            <div class="term__body">
+              <p><span class="term__prompt">$</span> whoami</p>
+              <p class="term__out">snassyyy</p>
+              <p><span class="term__prompt">$</span> stack</p>
+              <p class="term__out">Java · TypeScript · C# · Unity</p>
+              <p><span class="term__prompt">$</span> now</p>
+              <p class="term__out">VortexStrike <span class="term__muted"># private beta</span></p>
+            </div>
+          </div>
           <button
             type="button"
-            class="wiggle-cat"
+            class="wiggle-cat hero__cat-btn"
             id="hero-cat"
             aria-label="Pet the cat"
             title="Pet me!"
           >
-            <Cat variant="hero" class="hero__cat" />
+            <Cat variant="peek" class="hero__cat" title="" />
           </button>
         </div>
       </div>
@@ -66,11 +78,11 @@ const privateCount = projects.length - publicCount;
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="wrap">
         <div class="section__head">
-          <span class="section__eyebrow">the post-it wall</span>
-          <h2 id="projects-title">Things I'm building</h2>
+          <span class="kicker">// work</span>
+          <h2 id="projects-title">Projects</h2>
           <p>
-            Five projects, five post-its. {publicCount} are open to everyone, {privateCount} are
-            invite-only — everything here is real, nothing is a mockup.
+            Pinned projects, plus any public repo I tag with <code>{github.topic}</code> on GitHub.
+            The private ones are listed here with a short description.
           </p>
         </div>
 
@@ -83,19 +95,20 @@ const privateCount = projects.length - publicCount;
             ))}
           </div>
           <span class="wall-count" id="wall-count" aria-live="polite">
-            showing all {projects.length} post-its
+            showing all {projects.length}
           </span>
         </div>
 
-        <ul class="wall" id="wall">
-          {projects.map((project) => (
-            <PostIt project={project} />
-          ))}
+        <ul
+          class="wall"
+          id="wall"
+          data-github-user={github.user}
+          data-github-topic={github.topic}
+        >
+          {projects.map((project) => <PostIt project={project} />)}
         </ul>
 
-        <p class="wall-empty" id="wall-empty" hidden>
-          no post-its in this pile yet — try another filter! 🐾
-        </p>
+        <p class="wall-empty" id="wall-empty" hidden>Nothing here yet. Try another filter.</p>
       </div>
     </section>
 
@@ -105,59 +118,56 @@ const privateCount = projects.length - publicCount;
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="wrap">
         <div class="section__head">
-          <span class="section__eyebrow">about the human</span>
-          <h2 id="about-title">A tiny bit about me</h2>
+          <span class="kicker">// about</span>
+          <h2 id="about-title">About me</h2>
         </div>
 
-        <div class="about__card">
-          <div>
+        <div class="about">
+          <div class="about__text">
             <p>
-              Hi! I'm <strong>{site.name}</strong> — a French developer who likes making things
-              that feel nice to use. By day I ship websites and software, by night I'm in Unity or
-              on VALORANT. Somewhere in between there is always a cat nearby.
+              I'm {site.name}, a developer from France. I build websites and software, and spend the
+              rest of my time in Unity or on Valorant.
             </p>
             <p>
-              I like small, complete projects: a widget that does exactly one thing well, a
-              coaching site that actually ships, a game in private beta with a real launcher. If
-              you want the same energy pointed at your idea, come say hi.
+              I prefer small projects I can finish: a widget that does one thing, a site my
+              classmates actually use, a game with its own launcher. If you have something in mind,
+              message me on X or Discord.
             </p>
             <div class="btn-row">
               <a class="btn btn--primary" href="#socials">
                 Find me online
                 <Icon name="arrow" size={18} />
               </a>
-              <a class="btn btn--ghost" href="https://github.com/snassyyyVLR" rel="noopener noreferrer" target="_blank">
+              <a
+                class="btn btn--ghost"
+                href="https://github.com/snassyyyVLR"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <Icon name="github" size={18} />
                 GitHub
               </a>
             </div>
           </div>
 
-          <div aria-hidden="true">
-            <ul class="about__list">
-              <li>
-                <Cat variant="loaf" title="" />
-                <div>
-                  <strong>Cozy by default</strong>
-                  <span>Warm pinks, paper notes and soft corners.</span>
-                </div>
-              </li>
-              <li>
-                <Cat variant="paw" title="" />
-                <div>
-                  <strong>Small &amp; complete</strong>
-                  <span>One tool, one job, shipped properly.</span>
-                </div>
-              </li>
-              <li>
-                <Cat variant="wink" title="" />
-                <div>
-                  <strong>Plays well with others</strong>
-                  <span>Open to collabs, websites and fun ideas.</span>
-                </div>
-              </li>
-            </ul>
-          </div>
+          <dl class="about__facts">
+            <div>
+              <dt>Based in</dt>
+              <dd>{site.location}</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>Games, tools, websites</dd>
+            </div>
+            <div>
+              <dt>Stack</dt>
+              <dd>Java, TypeScript, C#, Unity</dd>
+            </div>
+            <div>
+              <dt>Currently</dt>
+              <dd>VortexStrike private beta</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
@@ -168,22 +178,20 @@ const privateCount = projects.length - publicCount;
     <section class="section" id="socials" aria-labelledby="socials-title">
       <div class="wrap">
         <div class="section__head">
-          <span class="section__eyebrow">come say hi</span>
-          <h2 id="socials-title">Where to find me</h2>
-          <p>Four corners of the internet. Pick your favourite shape of cat.</p>
+          <span class="kicker">// links</span>
+          <h2 id="socials-title">Find me online</h2>
+          <p>Most updates land on X. Everything else is below.</p>
         </div>
 
         <ul class="socials">
           {socials.map((s) => (
             <li>
               <a class="social-card" href={s.href} target="_blank" rel="noopener noreferrer">
-                <span class="social-card__icon" style={`color:${s.tint}`}>
-                  <Icon name={s.icon} size={24} />
-                </span>
+                <span class="social-card__icon"><Icon name={s.icon} size={20} /></span>
                 <span class="social-card__text">
                   <strong>{s.label}</strong>
-                  <span>{s.handle}</span>
-                  <em>{s.note}</em>
+                  <span class="social-card__handle">{s.handle}</span>
+                  <span class="social-card__note">{s.note}</span>
                 </span>
               </a>
             </li>
@@ -194,15 +202,22 @@ const privateCount = projects.length - publicCount;
           {communities.map((c) => (
             <li>
               <a class="pill" href={c.href} target="_blank" rel="noopener noreferrer">
-                <Icon name="discord" size={15} />
-                {c.label} — {c.note}
+                <Icon name="discord" size={16} />
+                <span>{c.label}</span>
+                <span class="pill__note">{c.note}</span>
               </a>
             </li>
           ))}
           <li>
-            <a class="pill" href="https://github.com/snassyyyVLR" target="_blank" rel="noopener noreferrer">
-              <Icon name="github" size={15} />
-              GitHub — snassyyyVLR
+            <a
+              class="pill"
+              href="https://github.com/snassyyyVLR"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="github" size={16} />
+              <span>GitHub</span>
+              <span class="pill__note">snassyyyVLR</span>
             </a>
           </li>
         </ul>
@@ -215,12 +230,12 @@ const privateCount = projects.length - publicCount;
     <section class="section" id="support" aria-labelledby="support-title">
       <div class="wrap">
         <div class="support">
-          <div>
-            <span class="section__eyebrow">for the cat food fund</span>
-            <h2 id="support-title">Like what I do? ☕</h2>
+          <div class="support__copy">
+            <span class="kicker">// support</span>
+            <h2 id="support-title">Like what I do?</h2>
             <p>
-              Every coffee turns into a little more time for new tools, devlogs and cozy ideas.
-              You can also just say hi on Discord or X — that counts too.
+              A coffee pays for a bit more time on Divia Widget and VortexStrike. Sharing the site
+              works too.
             </p>
             <div class="btn-row">
               <a
@@ -230,15 +245,12 @@ const privateCount = projects.length - publicCount;
                 rel="noopener noreferrer"
               >
                 <Icon name="heart" size={18} />
-                Support me on Ko-fi
+                Support on Ko-fi
               </a>
-              <a class="btn btn--ghost" href="#projects">
-                Or leave a paw print
-                <Icon name="paw" size={18} />
-              </a>
+              <a class="btn btn--ghost" href="#projects">Back to projects</a>
             </div>
           </div>
-          <div aria-hidden="true">
+          <div class="support__art" aria-hidden="true">
             <Cat variant="cup" class="support__cat" title="" />
           </div>
         </div>
@@ -248,29 +260,54 @@ const privateCount = projects.length - publicCount;
 
   <Footer />
 
-  <!-- animated heart target shared by all reactable cats -->
+  <!-- card skeleton for public repos discovered on GitHub at runtime -->
+  <template id="postit-template">
+    <li class="postit-item" data-visibility="public">
+      <article class="postit">
+        <div class="postit__top">
+          <span class="postit__kind"></span>
+          <span class="postit__top-end">
+            <span class="postit__tag" data-v="public">Public</span>
+          </span>
+        </div>
+        <h3></h3>
+        <p class="postit__blurb"></p>
+        <div class="postit__meta">
+          <span></span>
+          <span></span>
+        </div>
+        <div class="postit__links"></div>
+      </article>
+    </li>
+  </template>
+
   <script is:inline>
-    // (1) post-it wall filter — tiny, no dependencies.
+    // (1) post-it wall filter + (2) reactable cats + (3) live GitHub projects.
     (function () {
       const wall = document.getElementById('wall');
       if (!wall) return;
-      const items = Array.from(wall.querySelectorAll('.postit-item'));
       const buttons = Array.from(document.querySelectorAll('.filter'));
       const count = document.getElementById('wall-count');
       const empty = document.getElementById('wall-empty');
+      const tpl = document.getElementById('postit-template');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let current = 'all';
+
+      function items() {
+        return Array.from(wall.querySelectorAll('.postit-item'));
+      }
 
       function apply(filter) {
+        current = filter;
         let shown = 0;
-        items.forEach(function (item) {
-          const match = filter === 'all' || item.dataset.visibility === filter;
-          item.hidden = !match;
-          if (match) shown += 1;
+        items().forEach(function (item) {
+          const ok = filter === 'all' || item.dataset.visibility === filter;
+          item.hidden = !ok;
+          if (ok) shown += 1;
         });
         if (count) {
           count.textContent =
-            filter === 'all'
-              ? 'showing all ' + shown + ' post-its'
-              : 'showing ' + shown + ' ' + filter + (shown === 1 ? ' post-it' : ' post-its');
+            filter === 'all' ? 'showing all ' + shown : 'showing ' + shown + ' ' + filter;
         }
         if (empty) empty.hidden = shown !== 0;
         buttons.forEach(function (b) {
@@ -283,11 +320,8 @@ const privateCount = projects.length - publicCount;
           apply(b.dataset.filter || 'all');
         });
       });
-    })();
 
-    // (2) reactable cats: wiggle + a tiny heart. No sound, respects reduced motion.
-    (function () {
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      // reactable cats: wiggle + a tiny heart. No sound, respects reduced motion.
       function popHeart(host, evt) {
         const rect = host.getBoundingClientRect();
         const heart = document.createElement('span');
@@ -317,16 +351,137 @@ const privateCount = projects.length - publicCount;
         }
       }
 
-      document.querySelectorAll('.wiggle-cat').forEach(function (el) {
-        el.addEventListener('click', function (evt) {
-          react(el);
-          popHeart(el, evt);
-        });
+      document.addEventListener('click', function (evt) {
+        const target = evt.target;
+        const host = target && target.closest ? target.closest('.wiggle-cat') : null;
+        if (!host) return;
+        react(host);
+        popHeart(host, evt);
       });
+
+      // live GitHub projects: public repos tagged with the wall topic show up automatically
+      const user = wall.dataset.githubUser;
+      const topic = wall.dataset.githubTopic;
+      const tones = ['peach', 'butter', 'pink', 'mint', 'lilac'];
+      const tilts = [-1.2, 0.9, 1.3, -0.9, 0.6];
+      const ICONS = {
+        repo: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>',
+        site: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h15m0 0-5.5-5.5M19 12l-5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      };
+
+      function hash(s) {
+        let h = 0;
+        for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+        return h;
+      }
+
+      function prettyName(name) {
+        return name
+          .replace(/[-_]+/g, ' ')
+          .replace(/\b\w/g, function (c) {
+            return c.toUpperCase();
+          });
+      }
+
+      function monthYear(iso) {
+        const d = new Date(iso);
+        return isNaN(d.getTime())
+          ? ''
+          : d.toLocaleDateString('en', { month: 'short', year: 'numeric' });
+      }
+
+      function safeUrl(u) {
+        if (!u) return '';
+        try {
+          const url = new URL(u);
+          return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function addRepoCard(repo) {
+        if (!tpl || !repo || !repo.name) return;
+        const frag = tpl.content.cloneNode(true);
+        const li = frag.querySelector('.postit-item');
+        const article = frag.querySelector('.postit');
+        const h3 = frag.querySelector('h3');
+        const idx = hash(repo.name);
+        const slug = repo.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const id = 'project-gh-' + slug;
+
+        li.dataset.visibility = 'public';
+        li.dataset.project = 'gh-' + repo.name;
+        li.dataset.repo = repo.name;
+        article.classList.add('tone-' + tones[idx % tones.length]);
+        article.style.setProperty('--tilt', tilts[idx % tilts.length] + 'deg');
+        article.setAttribute('aria-labelledby', id);
+        h3.id = id;
+        h3.textContent = prettyName(repo.name);
+        frag.querySelector('.postit__kind').textContent = repo.language
+          ? repo.language + ' repo'
+          : 'GitHub repo';
+        frag.querySelector('.postit__blurb').textContent =
+          repo.description || 'No description yet.';
+        const meta = frag.querySelectorAll('.postit__meta span');
+        meta[0].textContent = ['GitHub', repo.language].filter(Boolean).join(' · ');
+        const updated = monthYear(repo.pushed_at);
+        meta[1].textContent = updated ? 'Updated ' + updated : '';
+
+        const links = frag.querySelector('.postit__links');
+        function addPin(label, href, iconKey, primary) {
+          if (!href) return;
+          const a = document.createElement('a');
+          a.className = 'pin' + (primary ? ' pin--primary' : '');
+          a.href = href;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.insertAdjacentHTML('afterbegin', ICONS[iconKey] || '');
+          a.appendChild(document.createTextNode(label));
+          links.appendChild(a);
+        }
+        const home = safeUrl(repo.homepage);
+        const repoUrl = safeUrl(repo.html_url);
+        if (home) addPin('Open site', home, 'site', true);
+        addPin(home ? 'Source' : 'View repo', repoUrl, 'repo', !home);
+
+        wall.appendChild(frag);
+      }
+
+      if (user && topic && tpl && typeof fetch === 'function') {
+        fetch('https://api.github.com/users/' + encodeURIComponent(user) + '/repos?per_page=100&sort=pushed', {
+          headers: { Accept: 'application/vnd.github+json' },
+        })
+          .then(function (r) {
+            return r.ok ? r.json() : Promise.reject(new Error('github ' + r.status));
+          })
+          .then(function (repos) {
+            if (!Array.isArray(repos)) return;
+            const pinned = new Set(
+              items()
+                .map(function (i) {
+                  return i.dataset.repo;
+                })
+                .filter(Boolean)
+            );
+            let added = 0;
+            repos.forEach(function (repo) {
+              if (!repo || repo.fork || repo.private) return;
+              if (!Array.isArray(repo.topics) || repo.topics.indexOf(topic) === -1) return;
+              if (pinned.has(repo.name)) return;
+              addRepoCard(repo);
+              added += 1;
+            });
+            if (added) apply(current);
+          })
+          .catch(function () {
+            /* offline, rate-limited or blocked: the pinned cards stay as they are */
+          });
+      }
     })();
   </script>
 
-  <!-- Ko-fi overlay widget — embedded byte-for-byte as supplied by Snassyyy -->
+  <!-- Ko-fi overlay widget, embedded byte-for-byte as supplied by Snassyyy -->
   <Fragment set:html={`<script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
 <script>
   kofiWidgetOverlay.draw('snassyyy', {

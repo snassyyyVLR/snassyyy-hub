@@ -5,46 +5,51 @@ export type Social = {
   label: string;
   href: string;
   handle: string;
-  /** short blurb shown under the handle */
+  /** one short line shown under the handle */
   note: string;
-  /** icon id, rendered by <CatIcon /> */
+  /** icon id, rendered by <Icon /> */
   icon: 'x' | 'youtube' | 'twitch' | 'instagram' | 'discord' | 'github';
-  /** cat-themed hover colour */
-  tint: string;
 };
 
 export type Project = {
   id: string;
   title: string;
+  /** short label above the title, e.g. "Android widget" */
+  kind: string;
   /** one-liner that fits on a post-it */
   blurb: string;
-  /** 0 = completely private (no repo link), 1 = repo only, 2 = live/link */
   visibility: 'public' | 'private';
   /** language/tech shown as a pen note */
   stack: string;
-  /** status line, e.g. "In beta" */
+  /** status line, e.g. "Live" */
   status: string;
   links: { label: string; href: string; primary?: boolean }[];
   /** post-it colour key */
   tone: 'pink' | 'peach' | 'butter' | 'mint' | 'lilac';
   /** slight rotation in degrees for the post-it wall */
   tilt: number;
-  /** emoji-free cat doodle id */
+  /** cat doodle id */
   doodle: 'cat-loaf' | 'cat-paw' | 'cat-cup' | 'cat-yarn' | 'cat-wink';
-  /** repo name on GitHub, if any (used for the link) */
+  /** repo name on GitHub, if any (used for the link and for de-duplicating the live fetch) */
   repo?: string;
 };
 
 export const site = {
   name: 'Snassyyy',
-  title: 'Snassyyy — game dev, software dev, websites',
-  tagline: 'Game dev, software dev, and website dev — with a cat on the keyboard.',
+  title: 'Snassyyy · game dev, software dev, websites',
   description:
-    'Snassyyy builds games, small software tools and websites. A cozy corner of the internet with pastel pinks, warm whites and post-it notes.',
-  url: 'https://snassyyy-hub.vercel.app',
+    "Snassyyy makes games, small tools and websites. What I've built, where to find me and how to support the projects.",
+  url: 'https://snassyyy.eu',
   locale: 'en',
   author: 'Snassyyy',
   location: 'France',
+};
+
+/** The GitHub account the post-it wall pulls public repositories from. */
+export const github = {
+  user: 'snassyyyVLR',
+  /** public repos only show up on the wall when they carry this topic */
+  topic: 'portfolio',
 };
 
 export const socials: Social[] = [
@@ -52,56 +57,57 @@ export const socials: Social[] = [
     label: 'X / Twitter',
     href: 'https://x.com/snassyyyVLR',
     handle: '@snassyyyVLR',
-    note: 'Devlogs, VALORANT clips, whatever I am building.',
+    note: "Devlogs, Valorant clips and whatever I'm working on.",
     icon: 'x',
-    tint: 'var(--pink-deep)',
   },
   {
     label: 'YouTube',
     href: 'https://www.youtube.com/@Snassyyy',
     handle: '@Snassyyy',
-    note: 'VortexStrike devlogs and gameplay videos.',
+    note: 'VortexStrike devlogs and gameplay.',
     icon: 'youtube',
-    tint: 'var(--peach)',
   },
   {
     label: 'Twitch',
     href: 'https://www.twitch.tv/snassyyy',
     handle: 'snassyyy',
-    note: 'VALORANT streams and ranked suffering, comfort edition.',
+    note: 'Valorant streams, mostly ranked.',
     icon: 'twitch',
-    tint: 'var(--lilac)',
   },
   {
     label: 'Instagram',
     href: 'https://www.instagram.com/snassyyy',
     handle: '@snassyyy',
-    note: 'Photos and little moments between projects.',
+    note: 'Photos and random bits between projects.',
     icon: 'instagram',
-    tint: 'var(--butter)',
   },
 ];
 
-/** Extra communities, shown as small pills under the socials. */
+/** Extra links, shown as small pills under the socials. */
 export const communities = [
   {
     label: 'VortexStrike Discord',
     href: 'https://discord.gg/jeMjK5V6E2',
-    note: 'Private beta keys and dev chatter',
+    note: 'beta keys and dev chat',
   },
 ];
 
+/**
+ * Pinned projects. These are always on the wall (private ones included);
+ * public GitHub repos tagged with `github.topic` are added on top at runtime.
+ */
 export const projects: Project[] = [
   {
     id: 'divia-widget',
     title: 'Divia Widget',
+    kind: 'Android widget',
     blurb:
-      'Live bus & tram departures for Dijon, right on your home screen. A zero-dependency Android widget that talks straight to the official open-data feed.',
+      "Bus and tram times for Dijon on your home screen. The widget reads the city's open data feed directly.",
     visibility: 'public',
     stack: 'Java · Android',
-    status: 'v1.8.0 — shipping',
+    status: 'v1.8.0',
     tone: 'peach',
-    tilt: -2.4,
+    tilt: -1.4,
     doodle: 'cat-loaf',
     repo: 'divia-widget',
     links: [
@@ -116,13 +122,14 @@ export const projects: Project[] = [
   {
     id: 'llcer-revise',
     title: 'LLCER Revise',
+    kind: 'Class project',
     blurb:
-      'A private revision-and-discussion platform for a class: students share markdown lessons, chat almost in real time, and generate revision sheets with a free AI quota or their own key.',
+      'A revision site for my class. Students share markdown lessons, chat in near real time and generate revision sheets with a free AI quota or their own key.',
     visibility: 'public',
     stack: 'Next.js 14 · TypeScript · Firebase',
     status: 'Live',
     tone: 'butter',
-    tilt: 1.8,
+    tilt: 1.1,
     doodle: 'cat-paw',
     repo: 'llcer-revise',
     links: [
@@ -133,39 +140,46 @@ export const projects: Project[] = [
   {
     id: 'snassyyys-place',
     title: "Snassyyy's Place",
+    kind: 'Coaching site',
     blurb:
-      'Free Valorant coaching for players who are genuinely hardstuck — slot booking, reviews and a dashboard, with a dark-and-gold Valorant-flavoured design system.',
+      'Valorant coaching for players stuck in their rank. Session booking, VOD reviews and a dashboard, in dark and gold.',
     visibility: 'private',
     stack: 'Next.js 16 · TypeScript · Firebase · PWA',
-    status: 'Live — 10 € Express Coaching',
+    status: 'Express Coaching, 10 €',
     tone: 'pink',
-    tilt: 2.6,
+    tilt: 1.5,
     doodle: 'cat-cup',
-    links: [{ label: 'Snassyyy\'s Place', href: 'https://snassyyys-place.vercel.app', primary: true }],
+    links: [
+      { label: "Snassyyy's Place", href: 'https://snassyyys-place.vercel.app', primary: true },
+    ],
   },
   {
     id: 'vortexstrike',
     title: 'VortexStrike',
+    kind: 'Unity game',
     blurb:
-      'A Unity arena shooter in private beta. Testers get a beta key, the launcher exchanges it for a machine-bound session, pulls the newest build and launches the game.',
+      'A Unity arena shooter in private beta. Testers get a key, the launcher trades it for a machine-bound session, downloads the latest build and starts the game.',
     visibility: 'private',
     stack: 'Unity 6000.6 · C# · WPF launcher',
     status: 'Private beta',
     tone: 'lilac',
-    tilt: -1.6,
+    tilt: -1,
     doodle: 'cat-wink',
-    links: [{ label: 'Join the beta on Discord', href: 'https://discord.gg/jeMjK5V6E2', primary: true }],
+    links: [
+      { label: 'Join the beta on Discord', href: 'https://discord.gg/jeMjK5V6E2', primary: true },
+    ],
   },
   {
     id: 'dsh-config-bridge',
     title: 'DSH Config Bridge',
+    kind: 'Personal tool',
     blurb:
-      'A small tool that carries one computer\'s DeepSeek Harness setup to another, so both machines run the same profile, plugins and skills.',
+      'Copies my DeepSeek Harness setup from one computer to another so both machines run the same profile, plugins and skills.',
     visibility: 'private',
     stack: 'PowerShell · Node.js · git',
-    status: 'Private — personal tooling',
+    status: 'Private',
     tone: 'mint',
-    tilt: 1.2,
+    tilt: 0.8,
     doodle: 'cat-yarn',
     links: [{ label: 'Ask me about it', href: 'https://x.com/snassyyyVLR', primary: true }],
   },
@@ -174,7 +188,7 @@ export const projects: Project[] = [
 // Used by the post-it wall filter. Kept as a separate list so the button order
 // is stable and readable.
 export const filters = [
-  { id: 'all', label: 'All post-its' },
+  { id: 'all', label: 'All' },
   { id: 'public', label: 'Public' },
   { id: 'private', label: 'Private' },
 ] as const;
