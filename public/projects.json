@@ -1,15 +1,25 @@
 {
-  "generatedAt": "2026-12-21T00:47:10.676Z",
+  "generatedAt": "2026-12-21T15:52:59.138Z",
   "owner": "snassyyyVLR",
   "topic": "portfolio",
   "projects": [
+    {
+      "name": "LaptopedWM",
+      "description": "Laptop/trackpad-focused fork of PrinceWM with driftwm-inspired gestures, gesture takeover, and a bookmark bar.",
+      "language": "C#",
+      "homepage": "",
+      "html_url": "https://github.com/snassyyyVLR/LaptopedWM",
+      "pushed_at": "2026-12-21T04:25:52Z",
+      "visibility": "public",
+      "fork": true
+    },
     {
       "name": "RadarWay-Reskin",
       "description": "RadarWay Reskin - fork of RadarWay with the Waze x Google Maps UI redesign; released APKs in GitHub Releases.",
       "language": "Kotlin",
       "homepage": "",
       "html_url": "",
-      "pushed_at": "2026-12-21T00:46:12Z",
+      "pushed_at": "2026-12-21T04:10:07Z",
       "visibility": "private",
       "fork": false
     },
