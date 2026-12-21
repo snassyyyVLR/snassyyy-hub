@@ -7,7 +7,7 @@ A static [Astro](https://astro.build) site with a dark-first look, a wall of pos
 
 - **Hero** with a short intro, a fake terminal card and a cat sitting on it. Click the cat and it wiggles and pops a little heart.
 - **Post-it project wall**: every project is a sticky note. **All / Public / Private** filter buttons update the wall and a live count.
-- **Live GitHub projects**: on load, the wall asks the GitHub API for public repos of `snassyyyVLR` that carry the topic `portfolio` and adds them as extra post-its. Pinned projects from `src/data/site.ts` stay in place (private ones included), and the pinned ones are never duplicated. If the request fails or JavaScript is off, the pinned cards are still there.
+- **Live GitHub projects**: on load, the wall merges repos from two places into extra post-its: `public/projects.json` (rebuilt by the **Sync projects** GitHub Action, which can see private repositories and forks) and the public GitHub API for `snassyyyVLR` (so a freshly tagged public repo appears without waiting for the sync). Only repos carrying the topic `portfolio` are added; pinned projects from `src/data/site.ts` stay in place and are never duplicated. If the requests fail or JavaScript is off, the pinned cards are still there.
 - **About** section, **social** cards (X, YouTube, Twitch, Instagram) plus community pills (VortexStrike Discord, GitHub).
 - **Support / Ko-fi** section with a direct link to Ko-fi and the floating overlay button.
 - **Dark and light theme** following the OS setting through `prefers-color-scheme` (no manual toggle): dark is the default design, light is the same layout on an off-white canvas.
@@ -29,14 +29,16 @@ npm run check    # run astro check (Astro / TypeScript diagnostics)
 ## Project structure
 
 ```text
-public/           static files served as-is (favicons, og-image, robots.txt)
+.github/workflows/  sync-projects.yml: rebuilds public/projects.json on a schedule / on demand
+public/             static files served as-is (favicons, og-image, robots.txt, projects.json)
+scripts/            sync-projects.mjs: lists the repos tagged `portfolio` (private ones included)
 src/
-  components/     Header, Footer, PostIt card, Cat and Icon inline SVG components
-  data/site.ts    every fact on the page: profile, GitHub settings, socials, communities, pinned projects
-  layouts/        Base.astro: <head> meta, Inter font, global CSS, skip link
-  pages/          index.astro: the single page, the post-it card template and the inline scripts
-  styles/         global.css: design tokens, dark + light themes, all styling
-astro.config.mjs  site URL, static output, sitemap integration
+  components/       Header, Footer, PostIt card, Cat and Icon inline SVG components
+  data/site.ts      every fact on the page: profile, GitHub settings, socials, communities, pinned projects
+  layouts/          Base.astro: <head> meta, Inter font, global CSS, skip link
+  pages/            index.astro: the single page, the post-it card template and the inline scripts
+  styles/           global.css: design tokens, dark + light themes, all styling
+astro.config.mjs    site URL, static output, sitemap integration
 ```
 
 ## Editing content
@@ -44,7 +46,19 @@ astro.config.mjs  site URL, static output, sitemap integration
 - **Text, links and projects** live in `src/data/site.ts`: the `site` object (name, title, description, URL, locale), the `github` object (`user` and the `topic` that opts a public repo into the wall), the `socials` and `communities` lists, the `projects` list (each card's title, kind, blurb, stack, status, links, colour tone, tilt and doodle) and the filter list.
 - **Adding a project** has two routes:
   1. Pin it: add an entry to `projects` in `src/data/site.ts`. Use this for private or invite-only work, or when you want a custom blurb, colour and link labels.
-  2. Let GitHub do it: set the topic `portfolio` on a public repo (`github.topic`). The wall adds it on the next visit with the repo name, description, language, last push date and links to the repo and its homepage. Repos without the topic and forks are ignored.
+  2. Let GitHub do it: set the topic `portfolio` on a repository (`github.topic`). Public repos, private repos and forks all work. The post-it takes the repo name, description, language, last push date and links to the repo and its homepage; private repos only get a link when they have a homepage, so the site never points at a 404. If a pinned entry has the same `repo` name, the pinned card wins and the repo is skipped.
+
+## Private repos and forks: the sync Action
+
+The public GitHub API never lists private repositories, so private repos are read by [`.github/workflows/sync-projects.yml`](.github/workflows/sync-projects.yml) and written to `public/projects.json`. It runs on a schedule (every 6 hours), when the script or workflow changes, and on demand from the Actions tab.
+
+One-time setup so the sync can read private repos:
+
+1. Create a token that can read your repositories: a fine-grained token with **Metadata: Read-only** (plus **Contents: Read-only** to be safe) and access to **All repositories**, or a classic token with the `repo` scope.
+2. In the repository: **Settings → Secrets and variables → Actions → New repository secret**, name `PROJECTS_TOKEN`, paste the token.
+3. Run **Sync projects** from the Actions tab (or wait for the schedule). Without the secret the workflow skips the sync with a warning and the site falls back to public repos only.
+
+To refresh the wall right after tagging a repo, run the workflow manually (Actions → Sync projects → Run workflow). The local run is `PROJECTS_TOKEN=<token> node scripts/sync-projects.mjs`.
 - **Colours and design tokens** live at the top of `src/styles/global.css`: the `:root` block is the dark theme, and the `@media (prefers-color-scheme: light)` block right below it overrides the same variables for light. Post-it paper colours are the `--note-*` variables on `.postit` and `.tone-*`.
 
 ## Deploying

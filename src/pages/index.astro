@@ -359,7 +359,9 @@ import { projects, socials, communities, filters, site, github } from '../data/s
         popHeart(host, evt);
       });
 
-      // live GitHub projects: public repos tagged with the wall topic show up automatically
+      // extra projects: repos tagged with the wall topic come from two sources.
+      //  1. ./projects.json, rebuilt by the "Sync projects" GitHub Action (sees private repos and forks)
+      //  2. the public GitHub API, so a freshly tagged public repo shows up without waiting for the sync
       const user = wall.dataset.githubUser;
       const topic = wall.dataset.githubTopic;
       const tones = ['peach', 'butter', 'pink', 'mint', 'lilac'];
@@ -400,32 +402,61 @@ import { projects, socials, communities, filters, site, github } from '../data/s
         }
       }
 
-      function addRepoCard(repo) {
-        if (!tpl || !repo || !repo.name) return;
+      function cleanText(s) {
+        return String(s == null ? '' : s)
+          .replace(/\s*[\u2014\u2013]\s*/g, ' - ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      // one repo, whatever source it came from
+      function normalize(raw, visibilityFallback) {
+        if (!raw || !raw.name) return null;
+        const isPrivate = raw.visibility ? raw.visibility === 'private' : visibilityFallback === 'private';
+        return {
+          name: String(raw.name),
+          blurb: cleanText(raw.description),
+          language: raw.language ? String(raw.language) : '',
+          homepage: safeUrl(raw.homepage),
+          repoUrl: isPrivate ? '' : safeUrl(raw.html_url),
+          pushedAt: raw.pushed_at ? String(raw.pushed_at) : '',
+          visibility: isPrivate ? 'private' : 'public',
+          fork: Boolean(raw.fork),
+        };
+      }
+
+      function addRepoCard(project) {
+        if (!tpl || !project || !project.name) return;
         const frag = tpl.content.cloneNode(true);
         const li = frag.querySelector('.postit-item');
         const article = frag.querySelector('.postit');
         const h3 = frag.querySelector('h3');
-        const idx = hash(repo.name);
-        const slug = repo.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const tag = frag.querySelector('.postit__tag');
+        const idx = hash(project.name);
+        const slug = project.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
         const id = 'project-gh-' + slug;
 
-        li.dataset.visibility = 'public';
-        li.dataset.project = 'gh-' + repo.name;
-        li.dataset.repo = repo.name;
+        li.dataset.visibility = project.visibility;
+        li.dataset.project = 'gh-' + project.name;
+        li.dataset.repo = project.name;
         article.classList.add('tone-' + tones[idx % tones.length]);
         article.style.setProperty('--tilt', tilts[idx % tilts.length] + 'deg');
         article.setAttribute('aria-labelledby', id);
         h3.id = id;
-        h3.textContent = prettyName(repo.name);
-        frag.querySelector('.postit__kind').textContent = repo.language
-          ? repo.language + ' repo'
-          : 'GitHub repo';
-        frag.querySelector('.postit__blurb').textContent =
-          repo.description || 'No description yet.';
+        h3.textContent = prettyName(project.name);
+        tag.dataset.v = project.visibility;
+        tag.textContent = project.visibility === 'private' ? 'Private' : 'Public';
+
+        let kind = project.language ? project.language + ' repo' : 'GitHub repo';
+        if (project.fork) kind = 'Fork' + (project.language ? ' · ' + project.language : '');
+        frag.querySelector('.postit__kind').textContent = kind;
+
+        frag.querySelector('.postit__blurb').textContent = project.blurb || 'No description yet.';
         const meta = frag.querySelectorAll('.postit__meta span');
-        meta[0].textContent = ['GitHub', repo.language].filter(Boolean).join(' · ');
-        const updated = monthYear(repo.pushed_at);
+        meta[0].textContent = [project.fork ? 'GitHub fork' : 'GitHub', project.language]
+          .filter(Boolean)
+          .join(' · ');
+        const updated = monthYear(project.pushedAt);
         meta[1].textContent = updated ? 'Updated ' + updated : '';
 
         const links = frag.querySelector('.postit__links');
@@ -440,43 +471,76 @@ import { projects, socials, communities, filters, site, github } from '../data/s
           a.appendChild(document.createTextNode(label));
           links.appendChild(a);
         }
-        const home = safeUrl(repo.homepage);
-        const repoUrl = safeUrl(repo.html_url);
-        if (home) addPin('Open site', home, 'site', true);
-        addPin(home ? 'Source' : 'View repo', repoUrl, 'repo', !home);
+        // private repos have no public repoUrl, so they only get a link when they have a homepage
+        if (project.homepage) addPin('Open site', project.homepage, 'site', true);
+        if (project.repoUrl) {
+          addPin(project.homepage ? 'Source' : 'View repo', project.repoUrl, 'repo', !project.homepage);
+        }
+        if (!links.children.length) links.hidden = true;
 
         wall.appendChild(frag);
       }
 
-      if (user && topic && tpl && typeof fetch === 'function') {
-        fetch('https://api.github.com/users/' + encodeURIComponent(user) + '/repos?per_page=100&sort=pushed', {
-          headers: { Accept: 'application/vnd.github+json' },
-        })
+      function fetchJson(url, options) {
+        return fetch(url, options)
           .then(function (r) {
-            return r.ok ? r.json() : Promise.reject(new Error('github ' + r.status));
-          })
-          .then(function (repos) {
-            if (!Array.isArray(repos)) return;
-            const pinned = new Set(
-              items()
-                .map(function (i) {
-                  return i.dataset.repo;
-                })
-                .filter(Boolean)
-            );
-            let added = 0;
-            repos.forEach(function (repo) {
-              if (!repo || repo.fork || repo.private) return;
-              if (!Array.isArray(repo.topics) || repo.topics.indexOf(topic) === -1) return;
-              if (pinned.has(repo.name)) return;
-              addRepoCard(repo);
-              added += 1;
-            });
-            if (added) apply(current);
+            return r.ok ? r.json() : null;
           })
           .catch(function () {
-            /* offline, rate-limited or blocked: the pinned cards stay as they are */
+            return null;
           });
+      }
+
+      if (tpl && typeof fetch === 'function') {
+        const fromSync = fetchJson('./projects.json');
+        const fromApi = user
+          ? fetchJson(
+              'https://api.github.com/users/' + encodeURIComponent(user) + '/repos?per_page=100&sort=pushed',
+              { headers: { Accept: 'application/vnd.github+json' } }
+            )
+          : Promise.resolve(null);
+
+        Promise.all([fromSync, fromApi]).then(function (results) {
+          const merged = new Map();
+
+          // projects.json is authoritative when present: it knows private repos and forks
+          const synced = results[0] && Array.isArray(results[0].projects) ? results[0].projects : [];
+          synced.forEach(function (raw) {
+            const project = normalize(raw, 'private');
+            if (project && !merged.has(project.name)) merged.set(project.name, project);
+          });
+
+          // public API: forks included, only repos that carry the topic
+          const apiRepos = Array.isArray(results[1]) ? results[1] : [];
+          apiRepos.forEach(function (raw) {
+            if (!topic || !raw || !Array.isArray(raw.topics)) return;
+            const hasTopic = raw.topics.some(function (t) {
+              return String(t).toLowerCase() === topic;
+            });
+            if (!hasTopic) return;
+            const project = normalize(raw, 'public');
+            if (project && !merged.has(project.name)) merged.set(project.name, project);
+          });
+
+          // pinned cards win, then newest push first
+          const pinned = new Set(
+            items()
+              .map(function (i) {
+                return i.dataset.repo;
+              })
+              .filter(Boolean)
+          );
+          const extra = Array.from(merged.values())
+            .filter(function (p) {
+              return !pinned.has(p.name);
+            })
+            .sort(function (a, b) {
+              return String(b.pushedAt).localeCompare(String(a.pushedAt));
+            });
+
+          extra.forEach(addRepoCard);
+          if (extra.length) apply(current);
+        });
       }
     })();
   </script>

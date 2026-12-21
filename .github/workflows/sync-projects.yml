@@ -1,0 +1,57 @@
+name: Sync projects
+
+# Rebuilds public/projects.json from the repositories tagged with the `portfolio` topic,
+# including private repositories and forks. Private repos are only visible to a token, so
+# this workflow needs the PROJECTS_TOKEN secret: a fine-grained or classic token with read
+# access to the repositories of the account.
+#
+# Without that secret the workflow skips the sync (and says so in the run log).
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/sync-projects.mjs'
+      - '.github/workflows/sync-projects.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-projects
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build public/projects.json
+        env:
+          PROJECTS_TOKEN: ${{ secrets.PROJECTS_TOKEN }}
+        run: |
+          if [ -z "$PROJECTS_TOKEN" ]; then
+            echo "::warning title=PROJECTS_TOKEN missing::Add the PROJECTS_TOKEN repository secret (token with read access to your repos) to include private repositories in public/projects.json."
+            exit 0
+          fi
+          node scripts/sync-projects.mjs
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/projects.json
+          if git diff --cached --quiet; then
+            echo "projects.json is already up to date"
+            exit 0
+          fi
+          git commit -m "Sync projects from GitHub topics"
+          git push

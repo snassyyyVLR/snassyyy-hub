@@ -45,10 +45,10 @@ export const site = {
   location: 'France',
 };
 
-/** The GitHub account the post-it wall pulls public repositories from. */
+/** The GitHub account the post-it wall pulls repositories from. */
 export const github = {
   user: 'snassyyyVLR',
-  /** public repos only show up on the wall when they carry this topic */
+  /** repos (public, private or forks) only show up on the wall when they carry this topic */
   topic: 'portfolio',
 };
 
@@ -149,6 +149,7 @@ export const projects: Project[] = [
     tone: 'pink',
     tilt: 1.5,
     doodle: 'cat-cup',
+    repo: 'snassyyys-place',
     links: [
       { label: "Snassyyy's Place", href: 'https://snassyyys-place.vercel.app', primary: true },
     ],
@@ -165,6 +166,7 @@ export const projects: Project[] = [
     tone: 'lilac',
     tilt: -1,
     doodle: 'cat-wink',
+    repo: 'vortexstrike',
     links: [
       { label: 'Join the beta on Discord', href: 'https://discord.gg/jeMjK5V6E2', primary: true },
     ],
@@ -181,6 +183,7 @@ export const projects: Project[] = [
     tone: 'mint',
     tilt: 0.8,
     doodle: 'cat-yarn',
+    repo: 'dsh-config-bridge',
     links: [{ label: 'Ask me about it', href: 'https://x.com/snassyyyVLR', primary: true }],
   },
 ];
