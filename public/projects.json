@@ -1,25 +1,15 @@
 {
-  "generatedAt": "2026-12-22T14:26:15.718Z",
+  "generatedAt": "2026-12-22T23:23:48.718Z",
   "owner": "snassyyyVLR",
   "topic": "portfolio",
   "projects": [
     {
-      "name": "RadarWay-Reskin",
-      "description": "RadarWay Reskin - fork of RadarWay with the Waze x Google Maps UI redesign; released APKs in GitHub Releases.",
-      "language": "Kotlin",
-      "homepage": "",
-      "html_url": "",
-      "pushed_at": "2026-12-22T14:21:05Z",
-      "visibility": "private",
-      "fork": false
-    },
-    {
       "name": "RadarWay",
-      "description": "RadarWay base app (pre-redesign baseline) - native Android driving assistant: MapLibre map, SABRE/WzSabre alerts, radar CSV, Valhalla routing, OSM speed limits.",
+      "description": "RadarWay - native Android driving assistant (reskinned app, v0.17-hotfix-1): MapLibre map, SABRE/WzSabre alerts, radar CSV, Valhalla routing with traffic-aware ETAs, offline French POI search. The pre-redesign base lives in snassyyyVLR/RadarWay-Framework.",
       "language": "Kotlin",
       "homepage": "",
       "html_url": "https://github.com/snassyyyVLR/RadarWay",
-      "pushed_at": "2026-12-22T12:29:04Z",
+      "pushed_at": "2026-12-22T21:56:13Z",
       "visibility": "public",
       "fork": false
     },
@@ -29,9 +19,19 @@
       "language": "C#",
       "homepage": "",
       "html_url": "https://github.com/snassyyyVLR/LaptopedWM",
-      "pushed_at": "2026-12-22T10:47:53Z",
+      "pushed_at": "2026-12-22T21:11:59Z",
       "visibility": "public",
       "fork": true
+    },
+    {
+      "name": "RadarWay-Reskin",
+      "description": "RadarWay Reskin - fork of RadarWay with the Waze x Google Maps UI redesign; released APKs in GitHub Releases.",
+      "language": "Kotlin",
+      "homepage": "",
+      "html_url": "",
+      "pushed_at": "2026-12-22T19:12:51Z",
+      "visibility": "private",
+      "fork": false
     }
   ]
 }
