@@ -1,8 +1,18 @@
 {
-  "generatedAt": "2026-12-22T23:23:48.718Z",
+  "generatedAt": "2026-12-23T14:09:23.702Z",
   "owner": "snassyyyVLR",
   "topic": "portfolio",
   "projects": [
+    {
+      "name": "LaptopedWM",
+      "description": "Laptop/trackpad-focused fork of PrinceWM with driftwm-inspired gestures, gesture takeover, and a bookmark bar.",
+      "language": "C#",
+      "homepage": "",
+      "html_url": "https://github.com/snassyyyVLR/LaptopedWM",
+      "pushed_at": "2026-12-23T12:37:40Z",
+      "visibility": "public",
+      "fork": true
+    },
     {
       "name": "RadarWay",
       "description": "RadarWay - native Android driving assistant (reskinned app, v0.17-hotfix-1): MapLibre map, SABRE/WzSabre alerts, radar CSV, Valhalla routing with traffic-aware ETAs, offline French POI search. The pre-redesign base lives in snassyyyVLR/RadarWay-Framework.",
@@ -14,18 +24,8 @@
       "fork": false
     },
     {
-      "name": "LaptopedWM",
-      "description": "Laptop/trackpad-focused fork of PrinceWM with driftwm-inspired gestures, gesture takeover, and a bookmark bar.",
-      "language": "C#",
-      "homepage": "",
-      "html_url": "https://github.com/snassyyyVLR/LaptopedWM",
-      "pushed_at": "2026-12-22T21:11:59Z",
-      "visibility": "public",
-      "fork": true
-    },
-    {
       "name": "RadarWay-Reskin",
-      "description": "RadarWay Reskin - fork of RadarWay with the Waze x Google Maps UI redesign; released APKs in GitHub Releases.",
+      "description": "RadarWay - fork of RadarWay with the Waze x Google Maps UI redesign; released APKs in GitHub Releases.",
       "language": "Kotlin",
       "homepage": "",
       "html_url": "",
