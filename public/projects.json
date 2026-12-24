@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T23:19:17.861Z",
+  "generatedAt": "2026-12-24T06:28:37.667Z",
   "owner": "snassyyyVLR",
   "topic": "portfolio",
   "projects": [
@@ -9,19 +9,9 @@
       "language": "Kotlin",
       "homepage": "",
       "html_url": "https://github.com/snassyyyVLR/RadarWay",
-      "pushed_at": "2026-12-23T23:05:29Z",
+      "pushed_at": "2026-12-24T01:29:51Z",
       "visibility": "public",
       "fork": false
-    },
-    {
-      "name": "LaptopedWM",
-      "description": "Laptop/trackpad-focused fork of PrinceWM with driftwm-inspired gestures, gesture takeover, and a bookmark bar.",
-      "language": "C#",
-      "homepage": "",
-      "html_url": "https://github.com/snassyyyVLR/LaptopedWM",
-      "pushed_at": "2026-12-23T18:32:20Z",
-      "visibility": "public",
-      "fork": true
     },
     {
       "name": "RadarWay-Reskin",
